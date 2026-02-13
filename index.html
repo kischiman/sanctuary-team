@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanctuary #3 Team Profiles</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F3EE;
+    --card: #FFFFFF;
+    --ink: #1C1917;
+    --muted: #78716C;
+    --accent: #2563EB;
+    --accent-soft: #EFF4FF;
+    --border: #E7E5E4;
+    --green: #16A34A;
+    --green-soft: #ECFDF5;
+    --blue: #2563EB;
+    --blue-soft: #EFF4FF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    padding: 40px 20px;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+
+  .header p {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .profiles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .profile-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    transition: all 0.2s ease;
+    position: relative;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .profile-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.06);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .profile-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .profile-info {
+    flex: 1;
+  }
+
+  .profile-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+  }
+
+  .profile-description {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .status-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid;
+  }
+
+  .status-badge.on-location {
+    background: var(--green-soft);
+    color: var(--green);
+    border-color: var(--green);
+  }
+
+  .status-badge.remote {
+    background: var(--blue-soft);
+    color: var(--blue);
+    border-color: var(--blue);
+  }
+
+  .role-subtitle {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .points-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--accent);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 20px;
+    line-height: 1;
+  }
+
+  .new-page-card {
+    background: transparent;
+    border: 2px dashed var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .new-page-card:hover {
+    border-color: var(--accent);
+    background: rgba(37, 99, 235, 0.02);
+  }
+
+  .new-page-content {
+    text-align: center;
+    color: var(--muted);
+  }
+
+  .new-page-icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+  }
+
+  .new-page-text {
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    .profiles-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    
+    .header h1 {
+      font-size: 36px;
+    }
+    
+    .profile-card {
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Sanctuary #3 Team</h1>
+    <p>Meet the participants who made Sanctuary #3 a transformative experience in Chiang Mai and beyond.</p>
+  </div>
+
+  <div class="profiles-grid">
+    <a href="andrej-profile.html" class="profile-card">
+      <div class="points-badge">75 pts</div>
+      <div class="role-subtitle">The Magician</div>
+      <div class="profile-header">
+        <div class="avatar">A</div>
+        <div class="profile-info">
+          <div class="profile-name">Andrej Berlin</div>
+          <div class="profile-description">Conversation facilitation, Org design, UX/product design, and ethnographic research</div>
+          <div class="status-badge on-location">● On-location</div>
+        </div>
+      </div>
+    </a>
+
+    <a href="matt-profile.html" class="profile-card">
+      <div class="points-badge">45 pts</div>
+      <div class="role-subtitle">The Philosopher</div>
+      <div class="profile-header">
+        <div class="avatar">M</div>
+        <div class="profile-info">
+          <div class="profile-name">Matt Shams</div>
+          <div class="profile-description">Founder support and business strategy</div>
+          <div class="status-badge on-location">● On-location</div>
+        </div>
+      </div>
+    </a>
+
+    <a href="anastasia-profile.html" class="profile-card">
+      <div class="points-badge">80 pts</div>
+      <div class="role-subtitle">The Lioness</div>
+      <div class="profile-header">
+        <div class="avatar">A</div>
+        <div class="profile-info">
+          <div class="profile-name">Anastasia Angelova</div>
+          <div class="profile-description">Co-living management, organizational coordination, and tech startup BD/growth</div>
+          <div class="status-badge on-location">● On-location</div>
+        </div>
+      </div>
+    </a>
+
+    <a href="justina-profile.html" class="profile-card">
+      <div class="points-badge">80 pts</div>
+      <div class="role-subtitle">The Shaman</div>
+      <div class="profile-header">
+        <div class="avatar">J</div>
+        <div class="profile-info">
+          <div class="profile-name">Justina Švitraitė</div>
+          <div class="profile-description">User/ethnographic research, community building, organizational design, and strategy facilitation</div>
+          <div class="status-badge on-location">● On-location</div>
+        </div>
+      </div>
+    </a>
+
+    <a href="mate-profile.html" class="profile-card">
+      <div class="points-badge">60 pts</div>
+      <div class="role-subtitle">The Tea Master</div>
+      <div class="profile-header">
+        <div class="avatar">M</div>
+        <div class="profile-info">
+          <div class="profile-name">Mate Denes</div>
+          <div class="profile-description">Cooking, fitness coaching, process automation, strategic planning, and teaching</div>
+          <div class="status-badge on-location">● On-location</div>
+        </div>
+      </div>
+    </a>
+
+    <a href="jordi-profile.html" class="profile-card">
+      <div class="points-badge">25 pts</div>
+      <div class="profile-header">
+        <div class="avatar">J</div>
+        <div class="profile-info">
+          <div class="profile-name">Jordi Pinyana</div>
+          <div class="profile-description">Digital voting, governance solutions, and backend/smart contract programming</div>
+          <div class="status-badge remote">● Remote</div>
+        </div>
+      </div>
+    </a>
+
+    <a href="anna-profile.html" class="profile-card">
+      <div class="points-badge">15 pts</div>
+      <div class="profile-header">
+        <div class="avatar">A</div>
+        <div class="profile-info">
+          <div class="profile-name">Anna Zhu</div>
+          <div class="profile-description">creative director, visionary for love, intelligence, characters, collaboration, interactivity, strategy, growth</div>
+          <div class="status-badge remote">● Remote</div>
+        </div>
+      </div>
+    </a>
+
+    <a href="stacey-profile.html" class="profile-card">
+      <div class="points-badge">20 pts</div>
+      <div class="profile-header">
+        <div class="avatar">S</div>
+        <div class="profile-info">
+          <div class="profile-name">Stacey Fronek</div>
+          <div class="profile-description">Marketing brainstorming and product/brand feedback</div>
+          <div class="status-badge remote">● Remote</div>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</div>
+</body>
+</html>
