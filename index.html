@@ -27,18 +27,21 @@
     background: var(--bg);
     color: var(--ink);
     line-height: 1.6;
-    padding: 40px 20px;
+    margin: 0;
     min-height: 100vh;
+    transition: all 0.3s ease;
   }
 
   .container {
     max-width: 1200px;
     margin: 0 auto;
+    padding: 40px 20px;
   }
 
   .header {
     text-align: center;
     margin-bottom: 48px;
+    position: relative;
   }
 
   .header h1 {
@@ -46,6 +49,7 @@
     font-size: 48px;
     margin-bottom: 16px;
     letter-spacing: -0.5px;
+    transition: all 0.3s ease;
   }
 
   .header p {
@@ -162,37 +166,7 @@
     padding: 6px 10px;
     border-radius: 20px;
     line-height: 1;
-  }
-
-  .new-page-card {
-    background: transparent;
-    border: 2px dashed var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 200px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .new-page-card:hover {
-    border-color: var(--accent);
-    background: rgba(37, 99, 235, 0.02);
-  }
-
-  .new-page-content {
-    text-align: center;
-    color: var(--muted);
-  }
-
-  .new-page-icon {
-    font-size: 48px;
-    margin-bottom: 8px;
-  }
-
-  .new-page-text {
-    font-size: 18px;
-    font-weight: 500;
+    transition: all 0.3s ease;
   }
 
   @media (max-width: 768px) {
@@ -322,5 +296,6 @@
 
   </div>
 </div>
+
 </body>
 </html>

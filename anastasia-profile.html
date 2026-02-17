@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anastasia — Sanctuary #3 Profile</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #F5F3EE;
@@ -20,7 +20,6 @@
     --amber: #D97706;
     --amber-soft: #FFFBEB;
   }
-
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
@@ -32,9 +31,16 @@
     min-height: 100vh;
   }
 
-  .container { max-width: 680px; margin: 0 auto; }
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+  }
 
-  .header { text-align: center; margin-bottom: 40px; }
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
 
   .program-badge {
     display: inline-block;
@@ -73,6 +79,7 @@
     margin: 32px auto;
   }
 
+  /* ── Stats ── */
   .stats {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -84,9 +91,17 @@
     box-shadow: 0 1px 3px rgba(0,0,0,0.04);
   }
 
-  .stat { background: var(--card); padding: 26px 20px; text-align: center; }
+  .stat {
+    background: var(--card);
+    padding: 26px 20px;
+    text-align: center;
+  }
 
-  .stat-value { font-family: 'DM Serif Display', serif; font-size: 40px; line-height: 1; }
+  .stat-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    line-height: 1;
+  }
 
   .stat-label {
     font-size: 11.5px;
@@ -100,6 +115,7 @@
   .stat-value.blue { color: var(--accent); }
   .stat-value.green { color: var(--green); }
 
+  /* ── Skills ── */
   .section-title {
     font-size: 11px;
     font-weight: 600;
@@ -109,7 +125,12 @@
     margin-bottom: 12px;
   }
 
-  .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 36px;
+  }
 
   .skill {
     font-size: 13px;
@@ -128,6 +149,7 @@
     border-color: rgba(37,99,235,0.15);
   }
 
+  /* ── Contributions ── */
   .contributions-card {
     background: var(--card);
     border-radius: 14px;
@@ -135,7 +157,9 @@
     overflow: hidden;
   }
 
-  .contributions-header { padding: 24px 28px 0; }
+  .contributions-header {
+    padding: 24px 28px 0;
+  }
 
   .contribution {
     display: flex;
@@ -146,7 +170,9 @@
     animation: fadeIn 0.35s ease both;
   }
 
-  .contribution:last-child { border-bottom: none; }
+  .contribution:last-child {
+    border-bottom: none;
+  }
 
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(6px); }
@@ -157,6 +183,8 @@
   .contribution:nth-child(2) { animation-delay: 0.1s; }
   .contribution:nth-child(3) { animation-delay: 0.15s; }
   .contribution:nth-child(4) { animation-delay: 0.2s; }
+  .contribution:nth-child(5) { animation-delay: 0.25s; }
+  .contribution:nth-child(6) { animation-delay: 0.3s; }
 
   .pts {
     flex-shrink: 0;
@@ -171,7 +199,10 @@
     line-height: 1;
   }
 
-  .pts-num { font-family: 'DM Serif Display', serif; font-size: 20px; }
+  .pts-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+  }
 
   .pts-label {
     font-size: 9px;
@@ -181,9 +212,25 @@
     margin-top: 2px;
   }
 
-  .pts.top { background: #FEF3C7; color: #B45309; }
-  .pts.high { background: var(--accent-soft); color: var(--accent); }
-  .pts.mid { background: var(--green-soft); color: var(--green); }
+  .pts.high {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .pts.mid {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+
+  .pts.warm {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+
+  .pts.top {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
 
   .contribution-text {
     font-size: 14.5px;
@@ -192,6 +239,50 @@
     padding-top: 2px;
   }
 
+  /* ── Share Buttons ── */
+  .share-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  .share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+
+  .share-btn.twitter {
+    background: #1DA1F2;
+    color: white;
+  }
+
+  .share-btn.twitter:hover {
+    background: #1a91da;
+    transform: translateY(-1px);
+  }
+
+  .share-btn.linkedin {
+    background: #0A66C2;
+    color: white;
+  }
+
+  .share-btn.linkedin:hover {
+    background: #004182;
+    transform: translateY(-1px);
+  }
+
+  /* ── Footer ── */
   .footer {
     text-align: center;
     margin-top: 36px;
@@ -201,14 +292,26 @@
     letter-spacing: 0.3px;
   }
 
-  .footer span { opacity: 0.5; }
+  .footer span {
+    opacity: 0.5;
+  }
 
+  /* ── Responsive ── */
   @media (max-width: 500px) {
     .name { font-size: 38px; }
     .stat-value { font-size: 32px; }
     .contribution { padding: 16px 20px; gap: 12px; }
     .pts { min-width: 42px; height: 42px; }
     .pts-num { font-size: 18px; }
+    
+    .share-buttons {
+      flex-direction: column;
+      gap: 8px;
+    }
+    .share-btn {
+      width: 100%;
+      justify-content: center;
+    }
   }
 </style>
 </head>
@@ -226,6 +329,22 @@
     <div class="program-badge">Sanctuary #3 · Peer Recognition</div>
     <h1 class="name">Anastasia</h1>
     <p class="summary">The highest-recognized participant of Sanctuary #3. Anastasia led by example — sharing deep expertise in privacy, investing, and coordination while holding the group together with empathy, contagious energy, and a rare ability to move seamlessly between serious work and lightness. Peers left feeling genuinely inspired.</p>
+  </div>
+
+  <!-- Share Buttons -->
+  <div class="share-buttons">
+    <button onclick="shareOnTwitter()" class="share-btn twitter">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+      </svg>
+      Share on Twitter
+    </button>
+    <button onclick="shareOnLinkedIn()" class="share-btn linkedin">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+      </svg>
+      Share on LinkedIn
+    </button>
   </div>
 
   <div class="divider"></div>
@@ -297,5 +416,26 @@
   </div>
 
 </div>
+
+<script>
+function shareOnTwitter() {
+  const name = "Anastasia";
+  const summary = "The highest-recognized participant of Sanctuary #3. Led by example with deep expertise in privacy, investing, and coordination while holding the group together with empathy and contagious energy.";
+  const url = "https://sanctuary-team.vercel.app/anastasia-profile.html";
+  const text = summary;
+  const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+  window.open(twitterUrl, '_blank', 'width=550,height=420');
+}
+
+function shareOnLinkedIn() {
+  const name = "Anastasia";
+  const summary = "The highest-recognized participant of Sanctuary #3. Led by example with deep expertise in privacy, investing, and coordination while holding the group together with empathy and contagious energy.";
+  const url = "https://sanctuary-team.vercel.app/anastasia-profile.html";
+  const text = summary;
+  const linkedinUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}&summary=${encodeURIComponent(text)}`;
+  window.open(linkedinUrl, '_blank', 'width=550,height=420');
+}
+</script>
+
 </body>
 </html>
